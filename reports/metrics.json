@@ -1,0 +1,183 @@
+{
+  "seed": 42,
+  "split": {
+    "train_rows": 5053,
+    "test_rows": 1268,
+    "test_auctions": 161,
+    "test_fraud_rows": 136
+  },
+  "baselines": {
+    "Always normal": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "average_precision": 0.1073,
+      "false_positives": 0,
+      "false_negatives": 136
+    },
+    "Successive_Outbidding > 0": {
+      "precision": 0.7953,
+      "recall": 1.0,
+      "f1": 0.886,
+      "average_precision": 0.7953,
+      "false_positives": 35,
+      "false_negatives": 0
+    }
+  },
+  "all_features": {
+    "selected": "Random Forest",
+    "models": {
+      "Logistic Regression": {
+        "cv_average_precision": 0.9582,
+        "cv_std": 0.0125,
+        "best_params": {
+          "alpha": 0.001,
+          "class_weight": null
+        },
+        "test": {
+          "precision": 0.8898,
+          "recall": 0.8309,
+          "f1": 0.8593,
+          "average_precision": 0.9538,
+          "false_positives": 14,
+          "false_negatives": 23
+        }
+      },
+      "Decision Tree": {
+        "cv_average_precision": 0.9862,
+        "cv_std": 0.0071,
+        "best_params": {
+          "class_weight": "balanced",
+          "max_depth": 10,
+          "min_samples_leaf": 5
+        },
+        "test": {
+          "precision": 0.9638,
+          "recall": 0.9779,
+          "f1": 0.9708,
+          "average_precision": 0.98,
+          "false_positives": 5,
+          "false_negatives": 3
+        }
+      },
+      "Random Forest": {
+        "cv_average_precision": 0.9976,
+        "cv_std": 0.0019,
+        "best_params": {
+          "class_weight": null,
+          "max_depth": null,
+          "min_samples_leaf": 1
+        },
+        "test": {
+          "precision": 0.9706,
+          "recall": 0.9706,
+          "f1": 0.9706,
+          "average_precision": 0.9961,
+          "false_positives": 4,
+          "false_negatives": 4
+        }
+      },
+      "XGBoost": {
+        "cv_average_precision": 0.9969,
+        "cv_std": 0.0044,
+        "best_params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "scale_pos_weight": 8
+        },
+        "test": {
+          "precision": 0.9568,
+          "recall": 0.9779,
+          "f1": 0.9673,
+          "average_precision": 0.9939,
+          "false_positives": 6,
+          "false_negatives": 3
+        }
+      }
+    }
+  },
+  "without_successive_outbidding": {
+    "selected": "XGBoost",
+    "models": {
+      "Logistic Regression": {
+        "cv_average_precision": 0.748,
+        "cv_std": 0.0527,
+        "best_params": {
+          "alpha": 0.01,
+          "class_weight": null
+        },
+        "test": {
+          "precision": 0.7273,
+          "recall": 0.5294,
+          "f1": 0.6128,
+          "average_precision": 0.7446,
+          "false_positives": 27,
+          "false_negatives": 64
+        }
+      },
+      "Decision Tree": {
+        "cv_average_precision": 0.7096,
+        "cv_std": 0.0332,
+        "best_params": {
+          "class_weight": "balanced",
+          "max_depth": 5,
+          "min_samples_leaf": 20
+        },
+        "test": {
+          "precision": 0.4764,
+          "recall": 0.8897,
+          "f1": 0.6205,
+          "average_precision": 0.7119,
+          "false_positives": 133,
+          "false_negatives": 15
+        }
+      },
+      "Random Forest": {
+        "cv_average_precision": 0.7726,
+        "cv_std": 0.053,
+        "best_params": {
+          "class_weight": null,
+          "max_depth": 10,
+          "min_samples_leaf": 1
+        },
+        "test": {
+          "precision": 0.7753,
+          "recall": 0.5074,
+          "f1": 0.6133,
+          "average_precision": 0.762,
+          "false_positives": 20,
+          "false_negatives": 67
+        }
+      },
+      "XGBoost": {
+        "cv_average_precision": 0.791,
+        "cv_std": 0.0385,
+        "best_params": {
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "n_estimators": 100,
+          "scale_pos_weight": 1
+        },
+        "test": {
+          "precision": 0.7642,
+          "recall": 0.5956,
+          "f1": 0.6694,
+          "average_precision": 0.7705,
+          "false_positives": 25,
+          "false_negatives": 55
+        }
+      }
+    }
+  },
+  "group_check": {
+    "by_auction": {
+      "f1": 0.9772,
+      "average_precision": 0.9976
+    },
+    "by_bidder": {
+      "f1": 0.9771,
+      "average_precision": 0.9973
+    }
+  }
+}
